@@ -1,0 +1,252 @@
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --glass: rgba(255, 255, 255, 0.05);
+  --accent: #00d084;
+  --accent-2: #3b82f6;
+  --text: #e6eef8;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #0a0f17, #0f1724);
+  color: var(--text);
+}
+
+/* ---------------- HEADER ---------------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(90deg, #0b1220, #0e1629);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .5);
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.tag {
+  background: var(--accent-2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: .75rem;
+  margin-left: .5rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.account {
+  padding: .4rem .65rem;
+  background: var(--glass);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.btn {
+  background: var(--accent);
+  color: #031017;
+  padding: .55rem .9rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1px solid var(--accent-2);
+  color: var(--accent-2);
+}
+
+.btn.small {
+  padding: .4rem .6rem;
+  font-size: .82rem;
+}
+
+/* ---------------- LAYOUT ---------------- */
+.container {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.left {
+  flex: 1;
+}
+
+.right {
+  width: 370px;
+}
+
+/* GRID SLOT */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.2rem;
+}
+
+/* ---------------- SLOT CARD ---------------- */
+.slot-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .4);
+  transition: 0.25s ease;
+}
+
+.slot-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.slot-img {
+  width: 130px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.slot-body {
+  flex: 1;
+}
+
+/* TITLE */
+.slot-body h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.05rem;
+}
+
+/* STATUS */
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: .8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 4px;
+}
+
+.status.available {
+  background: rgba(0, 255, 140, 0.15);
+  color: #6ef7c9;
+}
+
+.status.booked {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ffb4b4;
+}
+
+/* INPUTS */
+.slot-body input {
+  width: 100%;
+  padding: .55rem .6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  margin-top: .4rem;
+  outline: none;
+  transition: .25s all ease;
+}
+
+.slot-body input:focus {
+  border-color: var(--accent);
+  background: rgba(0, 255, 150, 0.1);
+}
+
+/* BUTTON inside card */
+.slot-body button {
+  width: 48%;
+  margin-top: .6rem;
+  padding: .55rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slot-body button:nth-child(1) {
+  background: var(--accent);
+  color: #041015;
+}
+
+.slot-body button:nth-child(2) {
+  background: #b91c1c;
+  color: white;
+}
+
+/* ---------------- DASHBOARD CARD ---------------- */
+.card {
+  background: var(--card);
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.45);
+}
+
+.card h3 {
+  margin: 0 0 0.75rem 0;
+}
+
+/* ---------------- HISTORY TABLE ---------------- */
+.history-wrap {
+  max-height: 280px;
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: rgba(255,255,255,0.04);
+  padding: .6rem;
+  font-size: .85rem;
+  top: 0;
+  position: sticky;
+  z-index: 2;
+}
+
+tbody td {
+  padding: .55rem;
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--muted);
+  font-size: .85rem;
+  margin-top: 2rem;
+}

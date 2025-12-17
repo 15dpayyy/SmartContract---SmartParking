@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registrasi Membership — Smart Parking Premium</title>
+
+  <!-- Base UI -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="brand">Smart Parking <span class="tag">Membership</span></div>
+
+  <div class="header-actions">
+    <button class="btn small outline" onclick="location.href='index.html'">Kembali</button>
+  </div>
+</header>
+
+
+<!-- MAIN FORM -->
+<main style="display:flex;justify-content:center;margin-top:2rem;">
+
+  <div class="card" style="width:420px;padding:2rem;">
+    <h2 style="margin-top:0;margin-bottom:1.4rem;">Registrasi Membership</h2>
+
+    <div style="display:flex;flex-direction:column;gap:15px;">
+
+      <input id="wallet" type="text" placeholder="Wallet Address"
+             style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);
+             background:rgba(255,255,255,0.05);color:white;">
+
+      <input id="name" type="text" placeholder="Nama Member"
+             style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);
+             background:rgba(255,255,255,0.05);color:white;">
+
+      <input id="plate" type="text" placeholder="Plat Nomor"
+             style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);
+             background:rgba(255,255,255,0.05);color:white;">
+
+      <input id="brand" type="text" placeholder="Merk Mobil"
+             style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);
+             background:rgba(255,255,255,0.05);color:white;">
+
+      <button class="btn" style="width:100%;margin-top:10px;" onclick="submitForm()">
+      Daftar Membership
+</button>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <small>© 2025 Smart Parking Premium</small>
+</footer>
+
+
+<script>
+async function submitForm() {
+
+  const wallet = document.getElementById("wallet").value.trim();
+  const name   = document.getElementById("name").value.trim();
+  const plate  = document.getElementById("plate").value.trim();
+  const brand  = document.getElementById("brand").value.trim();
+
+  if (!wallet || !name || !plate || !brand) {
+    Swal.fire({ icon: "error", text: "Semua field harus diisi!" });
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:3000/add-member", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        wallet_address: wallet,
+        nama_member: name,
+        plat: plate,
+        merk_mobil: brand
+      })
+    });
+
+    const result = await res.json();
+
+    if (result.success) {
+      Swal.fire({ icon: "success", text: "Membership berhasil ditambahkan!" });
+    } else {
+      Swal.fire({ icon: "error", text: result.message });
+    }
+
+  } catch (e) {
+    console.error(e);
+    Swal.fire({ icon: "error", text: "Tidak dapat terhubung ke server membership." });
+  }
+}
+</script>
+
+</body>
+</html>
+</body>
+</html>

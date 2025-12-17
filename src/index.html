@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Parking — Premium</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">Smart Parking <span class="tag">Premium</span></div>
+  <div class="header-actions">
+    <span id="account" class="account">Not connected</span>
+    <button id="connectBtn" class="btn small">Connect Wallet</button>
+    <a href="membership.html" class="btn outline small">Daftar Membership</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- LEFT: SLOT LIST -->
+  <section class="left">
+    <h2>Parking Slots</h2>
+
+  
+
+      <!-- SLOT 1 -->
+      <div class="slot-card" id="slot1">
+        <img src="image1.jpg" alt="" class="slot-img">
+        <div class="slot-body">
+          <h3>Area A - Slot 1</h3>
+  <div>Status: <span class="status"></span></div>
+  <div>Price/hour: <span class="price"></span> ETH</div>
+
+<input id="plate_1" placeholder="Plat Nomor">
+<input id="brand_1" placeholder="Merek Mobil">
+<input id="duration_1" placeholder="Durasi (jam)">
+  <button onclick="requestBooking(1)">Book</button>
+  <button onclick="releaseParkingSlot(1)">Release</button>
+</div>
+        </div>
+      </div>
+
+      <!-- SLOT 2 -->
+      <div class="slot-card" id="slot2">
+        <img src="image2.jpg" alt="" class="slot-img">
+        <div class="slot-body">
+          <h3>Area A - Slot 2</h3>
+  <div>Status: <span class="status"></span></div>
+  <div>Price/hour: <span class="price"></span> ETH</div>
+
+  <input id="plate_2" placeholder="Plat Nomor">
+  <input id="brand_2" placeholder="Merek Mobil">
+  <input id="duration_2" placeholder="Durasi (jam)">
+  <button onclick="requestBooking(2)">Book</button>
+  <button onclick="releaseParkingSlot(2)">Release</button>
+</div>
+        </div>
+      </div>
+
+      <!-- SLOT 3 -->
+      <div class="slot-card" id="slot3">
+        <img src="image3.jpg" alt="" class="slot-img">
+        <div class="slot-body">
+          <h3>Area B - Slot 3</h3>
+  <div>Status: <span class="status"></span></div>
+  <div>Price/hour: <span class="price"></span> ETH</div>
+
+  <input id="plate_3" placeholder="Plat Nomor">
+  <input id="brand_3" placeholder="Merek Mobil">
+  <input id="duration_3" placeholder="Durasi (jam)">
+  <button onclick="requestBooking(3)">Book</button>
+  <button onclick="releaseParkingSlot(3)">Release</button>
+</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RIGHT: DASHBOARD -->
+  <aside class="right">
+
+    <div class="card">
+      <h3>Dashboard</h3>
+      <p>Total Slots: <strong>3</strong></p>
+      <p>Contract Balance: <strong id="contractBalance">-</strong> ETH</p>
+      <p>Contract: <small id="contractAddress"></small></p>
+    </div>
+
+    <div class="card">
+      <h3>History (Events)</h3>
+
+      <div class="history-wrap">
+      <table id="historyTable">
+        <thead>
+          <tr><th>#</th><th>Type</th><th>Slot</th><th>User</th><th>Duration</th><th>Amount</th><th>Time</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      </div>
+
+      <button class="btn small" onclick="refreshHistory()">Refresh History</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <small>© 2025 Smart Parking Premium</small>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel — Smart Parking Premium</title>
+
+  <!-- Base UI CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Web3 & SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="brand">Admin Panel <span class="tag">Smart Parking</span></div>
+
+  <div class="header-actions">
+    <span class="account" id="account">—</span>
+    <button id="connectBtn" class="btn small">Connect Wallet</button>
+    <button class="btn small outline" onclick="location.href='index.html'">User Panel</button>
+  </div>
+</header>
+
+
+<!-- MAIN LAYOUT -->
+<main class="container">
+
+  <!-- LEFT LIST -->
+  <section class="left">
+    
+    <!-- PENDING CARD -->
+    <div class="card">
+      <h3>Pending Bookings</h3>
+
+      <div class="history-wrap">
+        <table id="pendingTable">
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>User</th>
+              <th>Durasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+    </div>
+<script type="module" src="admin.js"></script>
+  </section>
+
+
+  <!-- RIGHT -->
+  <aside class="right">
+
+    <!-- CONTRACT INFO -->
+    <div class="card">
+      <h3>Contract Info</h3>
+      <p>Contract Address:</p>
+      <p>Contract: <small id="contractAddress"></small></p>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="card">
+      <h3>History Transaksi</h3>
+
+      <div class="history-wrap">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Slot</th>
+              <th>User</th>
+              <th>Plat</th>
+              <th>Mobil</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Total (ETH)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+
+<footer class="footer">
+  <small>© 2025 Smart Parking Premium</small>
+</footer>
+
+
+</body>
+</html>
